@@ -1,5 +1,6 @@
 package fr.peaceandcube.pacprofile.module.settings;
 
+import fr.peaceandcube.pacprofile.config.ConfigOption;
 import fr.peaceandcube.pacprofile.gui.item.GuiItem;
 import fr.peaceandcube.pacprofile.gui.item.LoreProvider;
 import fr.peaceandcube.pacprofile.module.Module;
@@ -7,6 +8,8 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 
+import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 
 public class SettingsModule extends Module {
@@ -27,6 +30,9 @@ public class SettingsModule extends Module {
 
     @Override
     protected void registerConfigOptions() {
+        for (String setting : List.of("msgtoggle", "togglemsgsound", "ptime", "pweather")) {
+            configOptions.put(setting, ConfigOption.object(Map.of("enabled", ConfigOption.bool(true))));
+        }
     }
 
     @Override

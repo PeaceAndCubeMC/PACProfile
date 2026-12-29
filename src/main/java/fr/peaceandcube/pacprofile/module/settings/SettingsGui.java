@@ -36,8 +36,10 @@ public class SettingsGui extends BaseGui {
     @Override
     public void fillInventory() {
         this.items.clear();
+        this.inv.clear();
+        var config = PACProfile.getInstance().config;
 
-        if (hasPermission("essentials.msgtoggle")) {
+        if (config.isSettingEnabled("msgtoggle") && hasPermission("essentials.msgtoggle")) {
             boolean msgtoggleEnabled = !PACProfile.getEssentials().getUser(this.player).isIgnoreMsg();
             Component msgtoggle = msgtoggleEnabled
                     ? LoreProvider.line(module.translate("settings_enabled"), NamedTextColor.GREEN)
@@ -55,7 +57,7 @@ public class SettingsGui extends BaseGui {
                     .build());
         }
 
-        if (hasPermission("pacutilities.togglemsgsound")) {
+        if (config.isSettingEnabled("togglemsgsound") && hasPermission("pacutilities.togglemsgsound")) {
             boolean togglemsgsoundEnabled = PACUtilities.playersFile.isMsgSoundEnabled(this.player.getUniqueId().toString());
             Component togglemsgsound = togglemsgsoundEnabled
                     ? LoreProvider.line(module.translate("settings_enabled"), NamedTextColor.GREEN)
@@ -73,7 +75,7 @@ public class SettingsGui extends BaseGui {
                     .build());
         }
 
-        if (hasPermission("essentials.ptime")) {
+        if (config.isSettingEnabled("ptime") && hasPermission("essentials.ptime")) {
             // ptime
             PTimeType currentTime = PTimeType.fromTicks(this.player.getPlayerTime() % 24000);
             List<Component> ptimeLore = new ArrayList<>();
@@ -113,7 +115,7 @@ public class SettingsGui extends BaseGui {
                     .build());
         }
 
-        if (hasPermission("essentials.pweather")) {
+        if (config.isSettingEnabled("pweather") && hasPermission("essentials.pweather")) {
             // pweather
             PWeatherType currentWeather = PWeatherType.fromWeatherType(this.player.getPlayerWeather());
             List<Component> pweatherLore = new ArrayList<>();

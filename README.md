@@ -34,6 +34,17 @@ A plugin providing an interface to see many PeaceAndCube features.
 ### `online_players`
 - **enable_teleportation**: Toggles teleport request when left-clicking a player. Defaults to `true`.
 
+### `settings`
+Each of `msgtoggle`, `togglemsgsound`, `ptime` and `pweather` has an `enabled` option.
+All four default to `true`. Set an option to `false` to hide that item from the settings menu.
+Existing permission checks still apply.
+
+```yaml
+settings:
+  pweather:
+    enabled: false
+```
+
 ### `statistics`
 - _stat name_
   - **enabled**: Toggles whether this stat is displayed. Defaults to `true`.

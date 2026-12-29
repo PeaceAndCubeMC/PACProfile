@@ -175,6 +175,10 @@ public class ConfigFile extends YamlFile {
         return this.config.getConfigurationSection("online_players").getBoolean("enable_teleportation", true);
     }
 
+    public boolean isSettingEnabled(String name) {
+        return this.config.getBoolean("settings." + name + ".enabled", true);
+    }
+
     public boolean isStatisticEnabled(String name) {
         return this.config.getConfigurationSection("statistics").getConfigurationSection(name).getBoolean("enabled", true);
     }

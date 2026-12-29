@@ -69,6 +69,15 @@ public class ConfigFileTest {
                 enabled: true
               luck:
                 enabled: true
+            settings:
+              msgtoggle:
+                enabled: true
+              togglemsgsound:
+                enabled: true
+              ptime:
+                enabled: true
+              pweather:
+                enabled: true
             head_tickets:
               quests_scoreboard: ''
             homes:
@@ -120,6 +129,22 @@ public class ConfigFileTest {
         Assertions.assertTrue(configFile.isHomeDeletionEnabled());
         Assertions.assertTrue(configFile.isOnlinePlayerTeleportationEnabled());
         Statistics.ALL.forEach(statistic -> Assertions.assertTrue(configFile.isStatisticEnabled(statistic.name())));
+    }
+
+    @Test
+    void testIndividualSettingsSurviveReload() {
+        PluginMock mockPlugin = MockBukkit.createMockPlugin();
+        mockPlugin.getConfig().set("settings.pweather.enabled", false);
+        mockPlugin.getConfig().set("settings.ptime.enabled", "not a boolean");
+        mockPlugin.saveConfig();
+
+        ConfigFile configFile = new ConfigFile("config.yml", mockPlugin, modules);
+        configFile.reload();
+
+        Assertions.assertFalse(configFile.isSettingEnabled("pweather"));
+        Assertions.assertTrue(configFile.isSettingEnabled("ptime"));
+        Assertions.assertTrue(configFile.isSettingEnabled("msgtoggle"));
+        Assertions.assertTrue(configFile.isSettingEnabled("togglemsgsound"));
     }
 
     @Test
